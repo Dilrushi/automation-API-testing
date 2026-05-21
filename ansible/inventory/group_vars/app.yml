@@ -1,0 +1,4 @@
+# Override app server variables.
+
+APP_MODE: app
+DEFAULT_QUEUE_CONCURRENCY: 5

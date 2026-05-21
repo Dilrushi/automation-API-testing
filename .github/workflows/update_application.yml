@@ -1,0 +1,33 @@
+name: Update application
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  update-repository:
+    name: Update repository
+    uses: ./.github/workflows/update_repository.yml
+    secrets: inherit
+  install-dependencies:
+    name: Install dependencies
+    needs: update-repository
+    uses: ./.github/workflows/install_dependencies.yml
+    secrets: inherit
+  update-database:
+    name: Update database
+    needs: install-dependencies
+    uses: ./.github/workflows/update_database.yml
+    secrets: inherit
+  precompile-assets:
+    name: Precompile assets
+    needs: update-database
+    uses: ./.github/workflows/precompile_assets.yml
+    secrets: inherit
+  restart-services:
+    name: Restart services
+    needs: precompile-assets
+    uses: ./.github/workflows/restart_services.yml
+    secrets: inherit

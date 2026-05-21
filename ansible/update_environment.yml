@@ -1,0 +1,13 @@
+---
+- name: Update environment variables
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Copy env file
+      ansible.builtin.template:
+        src: "{{ PROJECT_DIR }}/ansible/template/env.j2"
+        dest: "{{ APP_BASE_PATH }}/.env"
+        owner: root
+        group: root
+        mode: "0600"

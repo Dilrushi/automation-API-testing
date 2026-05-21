@@ -1,0 +1,20 @@
+name: Restart services
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  restart-services:
+    name: Restart services
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository to runner
+        uses: actions/checkout@v4
+      - name: Run Setup SSH Access Ansible Playbook
+        run: ansible-playbook -i localhost, ansible/setup_ssh_access.yml -vv --extra-vars "INSTANCE_SSH_PRIVATE_KEY='${{ secrets.INSTANCE_SSH_PRIVATE_KEY }}'"
+      - name: Run Restart Services Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/restart_services.yml -vv

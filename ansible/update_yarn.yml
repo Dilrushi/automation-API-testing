@@ -1,0 +1,10 @@
+---
+- name: Update Yarn
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Update Yarn
+      shell:
+        cmd: yarn install
+        chdir: "{{ APP_BASE_PATH }}"

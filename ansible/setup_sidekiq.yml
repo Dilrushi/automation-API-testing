@@ -1,0 +1,31 @@
+---
+- name: Setup Sidekiq
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Copy Sidekiq service
+      ansible.builtin.template:
+        src: "{{ PROJECT_DIR }}/dev-bin/sidekiq/sidekiq.service"
+        dest: /etc/systemd/system/sidekiq.service
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: yes
+
+    - name: Ensure log directory exists
+      ansible.builtin.file:
+        path: /var/www/app/log
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Start service
+      ansible.builtin.systemd:
+        name: sidekiq
+        state: started
+        enabled: yes

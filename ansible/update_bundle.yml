@@ -1,0 +1,13 @@
+---
+- name: Update Bundle
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Update Bundle
+      shell: |
+        source /etc/profile.d/rvm.sh  
+        cd {{ APP_BASE_PATH }}
+        bundle install
+      args:
+        executable: /bin/bash

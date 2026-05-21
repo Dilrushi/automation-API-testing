@@ -1,0 +1,32 @@
+RAILS_MIN_THREADS: 5
+RAILS_MAX_THREADS: 10
+WEB_CONCURRENCY: 3
+DB_POOL: 100
+
+# Database settings
+PROD_DB_NAME: billing_api_prod
+PROD_DB_USER: "{{ lookup('env', 'JAM_DB_USER') | default('test') }}"
+PROD_DB_PASSWORD: "{{ lookup('env', 'JAM_DB_PASSWORD') | default('test') }}"
+PROD_DB_HOST: "{{ lookup('env', 'JAM_DB_HOST') | default('test') }}"
+PROD_REPLICA_DB_USER: "{{ lookup('env', 'JAM_DB_USER') | default('test') }}"
+PROD_REPLICA_DB_PASSWORD: "{{ lookup('env', 'JAM_DB_PASSWORD') | default('test') }}"
+PROD_REPLICA_DB_HOST: "{{ lookup('env', 'JAM_DB_REPLICA_HOST') | default('test') }}"
+
+# App settings
+APP_NAME: Jam Billing Platform
+APP_ENV: api
+APP_URL: http://billing-api.jam.lk
+APP_AVAILABLE_NETWORKS: dialog mobitel hutch
+APP_AVAILABLE_ENVIRONMENTS: api job_1 job_2 job_3
+
+# Slack settings
+SLACK_WEBHOOK_URL: "{{ lookup('env', 'JAM_SLACK_WEBHOOK_URL') | default('test') }}"
+SLACK_NOTIFICATION_CHANNEL: '#jam-platform-alerts'
+
+# AWS services
+AWS_S3_LOG_BUCKET_NAME: jam-billing-api-logs
+AWS_SQS_QUEUE_PREFIX: jam-billing-platform
+
+# Huawei services
+HUAWEI_OBS_LOG_BUCKET_NAME: jam-ap-southeast-3-logs
+HUAWEI_OBS_LOG_BUCKET_DIRECTORY: jam-billing-platform-lk-api

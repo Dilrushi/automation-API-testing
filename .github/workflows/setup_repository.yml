@@ -1,0 +1,60 @@
+name: Setup repository
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  setup-repository:
+    name: Setup repository
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
+      AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+      HUAWEI_ACCESS_KEY_ID: "${{ secrets.HUAWEI_ACCESS_KEY_ID }}"
+      HUAWEI_SECRET_ACCESS_KEY: "${{ secrets.HUAWEI_SECRET_ACCESS_KEY }}"
+      SECRET_KEY_BASE: "${{ secrets.SECRET_KEY_BASE }}"
+      EMAIL_SMTP_USERNAME: "${{ secrets.EMAIL_SMTP_USERNAME }}"
+      EMAIL_SMTP_PASSWORD: "${{ secrets.EMAIL_SMTP_PASSWORD }}"
+
+      # Jam
+      JAM_DB_USER: "${{ secrets.JAM_DB_USER }}"
+      JAM_DB_PASSWORD: "${{ secrets.JAM_DB_PASSWORD }}"
+      JAM_DB_HOST: "${{ secrets.JAM_DB_HOST }}"
+      JAM_DB_REPLICA_HOST: "${{ secrets.JAM_DB_REPLICA_HOST }}"
+      JAM_SLACK_WEBHOOK_URL: "${{ secrets.JAM_SLACK_WEBHOOK_URL }}"
+
+      # Troika
+      TROIKA_DB_USER: "${{ secrets.TROIKA_DB_USER }}"
+      TROIKA_DB_PASSWORD: "${{ secrets.TROIKA_DB_PASSWORD }}"
+      TROIKA_DB_HOST: "${{ secrets.TROIKA_DB_HOST }}"
+      TROIKA_DB_REPLICA_HOST: "${{ secrets.TROIKA_DB_REPLICA_HOST }}"
+      TROIKA_SLACK_WEBHOOK_URL: "${{ secrets.TROIKA_SLACK_WEBHOOK_URL }}"
+
+      # Citron
+      CITRON_DB_USER: "${{ secrets.CITRON_DB_USER }}"
+      CITRON_DB_PASSWORD: "${{ secrets.CITRON_DB_PASSWORD }}"
+      CITRON_DB_HOST: "${{ secrets.CITRON_DB_HOST }}"
+      CITRON_DB_REPLICA_HOST: "${{ secrets.CITRON_DB_REPLICA_HOST }}"
+      CITRON_SLACK_WEBHOOK_URL: "${{ secrets.CITRON_SLACK_WEBHOOK_URL }}"
+
+      # Punch
+      PUNCH_DB_USER: "${{ secrets.PUNCH_DB_USER }}"
+      PUNCH_DB_PASSWORD: "${{ secrets.PUNCH_DB_PASSWORD }}"
+      PUNCH_DB_HOST: "${{ secrets.PUNCH_DB_HOST }}"
+      PUNCH_DB_REPLICA_HOST: "${{ secrets.PUNCH_DB_REPLICA_HOST }}"
+      PUNCH_SLACK_WEBHOOK_URL: "${{ secrets.PUNCH_SLACK_WEBHOOK_URL }}"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository to runner
+        uses: actions/checkout@v4
+      - name: Run Setup SSH Access Ansible Playbook
+        run: ansible-playbook -i localhost, ansible/setup_ssh_access.yml -vv --extra-vars "INSTANCE_SSH_PRIVATE_KEY='${{ secrets.INSTANCE_SSH_PRIVATE_KEY }}'"
+      - name: Run Setup Github SSH Access Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/setup_github_ssh_access.yml -vv --extra-vars "SSH_PRIVATE_KEY='${{ secrets.SSH_PRIVATE_KEY }}' SSH_PUBLIC_KEY='${{ secrets.SSH_PUBLIC_KEY }}'"
+      - name: Run Clone Repository Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/clone_repository.yml -vv
+      - name: Run Update Environment Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/update_environment.yml -vv

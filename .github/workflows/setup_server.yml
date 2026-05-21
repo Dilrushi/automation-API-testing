@@ -1,0 +1,70 @@
+name: Setup server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup-ruby:
+    name: Setup Ruby
+    uses: ./.github/workflows/setup_ruby.yml
+    secrets: inherit
+  # setup-postgresql:
+  #   name: Setup PostgreSQL
+  #   needs: setup-ruby
+  #   uses: ./.github/workflows/setup_postgresql.yml
+  #   secrets: inherit
+  setup-yarn:
+    name: Setup Yarn
+    needs: setup-ruby
+    uses: ./.github/workflows/setup_yarn.yml
+    secrets: inherit
+  setup-redis:
+    name: Setup Redis
+    needs: setup-yarn
+    uses: ./.github/workflows/setup_redis.yml
+    secrets: inherit
+  setup-imagemagick:
+    name: Setup ImageMagick
+    needs: setup-redis
+    uses: ./.github/workflows/setup_imagemagick.yml
+    secrets: inherit
+  setup-repository:
+    name: Setup repository
+    needs: setup-imagemagick
+    uses: ./.github/workflows/setup_repository.yml
+    secrets: inherit
+  install-dependencies:
+    name: Setup dependencies
+    needs: setup-repository
+    uses: ./.github/workflows/setup_dependencies.yml
+    secrets: inherit
+  setup-database:
+    name: Setup database
+    needs: install-dependencies
+    uses: ./.github/workflows/setup_database.yml
+    secrets: inherit
+  precompile-assets:
+    name: Precompile assets
+    needs: setup-database
+    uses: ./.github/workflows/precompile_assets.yml
+    secrets: inherit
+  setup-puma:
+    name: Setup Puma
+    needs: precompile-assets
+    uses: ./.github/workflows/setup_puma.yml
+    secrets: inherit
+  setup-nginx:
+    name: Setup Nginx
+    needs: setup-puma
+    uses: ./.github/workflows/setup_nginx.yml
+    secrets: inherit
+  setup-shoryuken:
+    name: Setup Shoryuken
+    needs: precompile-assets
+    uses: ./.github/workflows/setup_shoryuken.yml
+    secrets: inherit
+  update-crontab:
+    name: Update Crontab
+    needs: precompile-assets
+    uses: ./.github/workflows/update_crontab.yml
+    secrets: inherit

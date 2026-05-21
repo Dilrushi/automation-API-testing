@@ -1,0 +1,120 @@
+- name: Check Conversion Spikes
+  task: alerts:check_conversion_spikes
+  args: None
+  example: N/A
+- name: Check Revenue Change
+  task: alerts:check_revenue_change
+  args: None
+  example: N/A
+- name: Cleanup Blacklisted Tokens
+  task: db:clean_blacklisted_tokens
+  args: None
+  example: N/A
+- name: Delete Old Charges
+  task: db:delete_old_charges
+  args: None
+  example: N/A
+- name: Delete Old Logs
+  task: logs:delete_old
+  args: None
+  example: N/A
+- name: Delete Old Network Requests
+  task: db:delete_old_network_requests
+  args: None
+  example: N/A
+- name: Dialog Charge Churnable Subscriptions
+  task: dialog:charge_churnable_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,dialog-1
+- name: Dialog Charge Primary Subscriptions
+  task: dialog:charge_primary_subscriptions
+  args: app_code,connection_type,queue_suffix
+  example: jam_games,postpaid,dialog-1
+- name: Dialog Charge Secondary Subscriptions
+  task: dialog:charge_secondary_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,dialog-1
+- name: Dialog Churn Subscriptions
+  task: dialog:churn_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,dialog-1
+- name: Generate Activation Report
+  task: reports:generate_activation_report
+  args: queue_suffix
+  example: report
+- name: Generate Activation Summary Report
+  task: reports:generate_activation_summary_report
+  args: queue_suffix
+  example: report
+- name: Generate Active Base Report
+  task: reports:generate_active_base_report
+  args: queue_suffix
+  example: report
+- name: Generate Ad Network Report
+  task: reports:generate_ad_network_report
+  args: queue_suffix
+  example: report
+- name: Generate All Ad Networks Report
+  task: reports:generate_all_ad_networks_report
+  args: queue_suffix
+  example: report
+- name: Generate Charging Report
+  task: reports:generate_charging_report
+  args: queue_suffix
+  example: report
+- name: Generate Missing Reports
+  task: reports:generate_missing_reports
+  args: queue_suffix
+  example: report
+- name: Generate Pixels Sent Report
+  task: reports:generate_pixels_sent_report
+  args: queue_suffix
+  example: report
+- name: Generate Pixels Sent Summary Report
+  task: reports:generate_pixels_sent_summary_report
+  args: queue_suffix
+  example: report
+- name: Generate Subscription Report
+  task: reports:generate_subscription_report
+  args: queue_suffix
+  example: report
+- name: Generate Subscription Summary Report
+  task: reports:generate_subscription_summary_report
+  args: queue_suffix
+  example: report
+- name: Hutch Churn Subscriptions
+  task: hutch:churn_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,hutch-1
+- name: Mobitel Charge Churnable Subscriptions
+  task: mobitel:charge_churnable_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,mobitel-1
+- name: Mobitel Charge Primary Subscriptions
+  task: mobitel:charge_primary_subscriptions
+  args: app_code,connection_type,queue_suffix
+  example: jam_games,postpaid,mobitel-1
+- name: Mobitel Charge Secondary Subscriptions
+  task: mobitel:charge_secondary_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,mobitel-1
+- name: Mobitel Churn Subscriptions
+  task: mobitel:churn_subscriptions
+  args: app_code,queue_suffix
+  example: jam_games,mobitel-1
+- name: Mobitel mSpace Sync Charging Reports
+  task: mspace:sync_charging_reports
+  args: app_code
+  example: jam_games
+- name: Server Maintenance
+  task: server:maintenance
+  args: None
+  example: N/A
+- name: Update Customer Connection Type
+  task: customers:update_connection_type
+  args: None
+  example: N/A
+- name: Upload Logs
+  task: logs:upload
+  args: None
+  example: N/A

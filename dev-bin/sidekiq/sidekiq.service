@@ -1,0 +1,31 @@
+[Unit]
+Description=sidekiq
+After=syslog.target network.target redis-server.target
+
+[Service]
+Type=notify
+WorkingDirectory=/var/www/app
+ExecStart=/bin/bash -lc 'bundle exec sidekiq -e production -C /var/www/app/config/sidekiq.yml -L /var/www/app/log/sidekiq.log -P /var/www/app/tmp/pids/sidekiq.pid'
+
+# Service credentials and security
+User=root
+Group=root
+
+# Environment
+EnvironmentFile=/var/www/app/.env
+Environment=RAILS_ENV=production
+Environment=REDIS_URL=redis://localhost:6379/0
+
+# Process management
+ExecStop=/bin/kill -TERM $MAINPID
+ExecReload=/bin/kill -TSTP $MAINPID
+RestartSec=1
+Restart=always
+
+# Logging
+StandardOutput=append:/var/www/app/log/sidekiq.log
+StandardError=append:/var/www/app/log/sidekiq.error.log
+SyslogIdentifier=sidekiq
+
+[Install]
+WantedBy=multi-user.target

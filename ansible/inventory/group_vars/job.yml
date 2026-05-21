@@ -1,0 +1,4 @@
+# Override job server variables.
+
+APP_MODE: job
+JOB_QUEUE_CONCURRENCY: 8

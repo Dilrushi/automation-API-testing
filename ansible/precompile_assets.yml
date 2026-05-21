@@ -1,0 +1,13 @@
+---
+- name: Precompile assets
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Precompile assets
+      shell: |
+        source /etc/profile.d/rvm.sh
+        cd {{ APP_BASE_PATH }}
+        RAILS_ENV=production bundle exec rake assets:precompile
+      args:
+        executable: /bin/bash

@@ -1,0 +1,14 @@
+---
+- name: Setup database
+  hosts: all
+  order: sorted
+  gather_facts: no
+
+  tasks:
+    - name: Setup database
+      shell: |
+        source /etc/profile.d/rvm.sh
+        cd {{ APP_BASE_PATH }}
+        RAILS_ENV=production bundle exec rake db:setup
+      args:
+        executable: /bin/bash

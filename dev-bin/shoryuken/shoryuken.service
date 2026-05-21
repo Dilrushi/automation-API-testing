@@ -1,0 +1,80 @@
+# /lib/systemd/system/shoryuken.service
+
+# systemd unit file for CentOS 7, Ubuntu 15.04
+#
+# Customize this file based on your bundler location, app directory, etc.
+# Put this in /usr/lib/systemd/system (CentOS) or /lib/systemd/system (Ubuntu).
+# E.g. /lib/systemd/system/shoryuken.service
+# Run:
+#   - systemctl enable shoryuken
+#   - systemctl {start,stop,restart} shoryuken
+#
+# This file corresponds to a single shoryuken process.  Add multiple copies
+# to run multiple processes (shoryuken-1, shoryuken-2, etc).
+#
+# See Inspeqtor's Systemd wiki page for more detail about Systemd:
+# https://github.com/mperham/inspeqtor/wiki/Systemd
+#
+[Unit]
+Description=shoryuken
+
+# Start us only once the network and logging subsystems are available,
+# Consider adding redis-server.service if Redis is local and systemd-managed.
+After=syslog.target network.target
+
+# See these pages for lots of options:
+#
+#   https://www.freedesktop.org/software/systemd/man/systemd.service.html
+#   https://www.freedesktop.org/software/systemd/man/systemd.exec.html
+#
+# THOSE PAGES ARE CRITICAL FOR ANY LINUX DEVOPS WORK; read them multiple
+# times! systemd is a critical tool for all developers to know and understand.
+#
+[Service]
+Type=simple
+WorkingDirectory=/var/www/app/
+
+# If you use rbenv:
+# ExecStart=/bin/bash -lc 'exec /home/deploy/.rbenv/shims/bundle exec shoryuken -e production'
+# If you use the system's ruby:
+# ExecStart=/usr/local/bin/bundle exec shoryuken -e production
+# If you use rvm in production without gemset and your ruby version is 2.6.5
+# ExecStart=/home/deploy/.rvm/gems/ruby-2.6.5/wrappers/bundle exec shoryuken -e production
+# If you use rvm in production with gemset and your ruby version is 2.6.5
+# ExecStart=/home/deploy/.rvm/gems/ruby-2.6.5@gemset-name/wrappers/bundle exec shoryuken -e production
+# If you use rvm in production with gemset and ruby version/gemset is specified in .ruby-version,
+# .ruby-gemsetor or .rvmrc file in the working directory
+
+ExecStart=/usr/share/rvm/gems/ruby-3.2.2/wrappers/dotenv bundle exec shoryuken --pidfile '/var/www/app/tmp/shoryuken.pid' --logfile '/var/www/app/log/shoryuken.log' --rails
+
+# Use `systemctl kill -s TSTP shoryuken` to quiet the shoryuken process
+
+# Uncomment this if you are going to use this as a system service
+# if using as a user service then leave commented out, or you will get an error trying to start the service
+# !!! Change this to your deploy user account if you are using this as a system service !!!
+User=root
+Group=root
+UMask=0002
+
+Environment='RAILS_ENV=production'
+
+# Greatly reduce Ruby memory fragmentation and heap usage
+# https://www.mikeperham.com/2018/04/25/taming-rails-memory-bloat/
+Environment=MALLOC_ARENA_MAX=2
+
+EnvironmentFile=/var/www/app/.env
+
+# If we crash, restart
+RestartSec=1
+Restart=on-failure
+
+# Output goes to
+# Default value '=/var/log/syslog'
+StandardOutput=append:/var/www/app/log/shoryuken.access.log
+StandardError=append:/var/www/app/log/shoryuken.error.log
+
+# This will default to "bundler" if we don't specify it
+SyslogIdentifier=shoryuken
+
+[Install]
+WantedBy=multi-user.target
