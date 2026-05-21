@@ -1,0 +1,29 @@
+---
+- name: Setup RVM and Ruby
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Add repository
+      shell: |
+        apt-get install -y software-properties-common
+        apt-add-repository -y ppa:rael-gc/rvm
+        apt-get update
+      args:
+        executable: /bin/bash
+    - name: Install RVM
+      shell:
+        cmd: apt-get install -y rvm
+    - name: Update user
+      shell: |
+        usermod -a -G rvm $USER
+        echo 'source "/etc/profile.d/rvm.sh"' >> ~/.bashrc
+      args:
+        executable: /bin/bash
+    - name: Install Ruby
+      shell: |
+        source /etc/profile.d/rvm.sh
+        rvm install 3.2.2
+        rvm --default use 3.2.2
+      args:
+        executable: /bin/bash

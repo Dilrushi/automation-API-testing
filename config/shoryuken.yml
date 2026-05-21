@@ -1,0 +1,28 @@
+delay: 25
+
+# groups:
+#   default:
+#     delay: <%= ENV.fetch('DEFAULT_QUEUE_DELAY', 30) %>
+#     concurrency: <%= ENV.fetch('DEFAULT_QUEUE_CONCURRENCY', 2) %>
+#     queues:
+#       - ["default", 1]
+#   report:
+#     delay: <%= ENV.fetch('REPORT_QUEUE_DELAY', 30) %>
+#     concurrency: <%= ENV.fetch('REPORT_QUEUE_CONCURRENCY', 2) %>
+#     queues:
+#       - report
+#   dialog_1:
+#     delay: <%= ENV.fetch('JOB_QUEUE_DELAY', 30) %>
+#     concurrency: <%= ENV.fetch('JOB_QUEUE_CONCURRENCY', 10) %>
+#     queues:
+#       - dialog-1
+#   dialog_2:
+#     delay: <%= ENV.fetch('JOB_QUEUE_DELAY', 30) %>
+#     concurrency: <%= ENV.fetch('JOB_QUEUE_CONCURRENCY', 10) %>
+#     queues:
+#       - dialog-2
+#   mobitel_1:
+#     delay: <%= ENV.fetch('JOB_QUEUE_DELAY', 30) %>
+#     concurrency: <%= ENV.fetch('JOB_QUEUE_CONCURRENCY', 10) %>
+#     queues:
+#       - mobitel-1

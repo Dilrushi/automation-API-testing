@@ -1,0 +1,18 @@
+name: Update database
+
+on: workflow_call
+
+jobs:
+  update-database:
+    name: Update database
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository to runner
+        uses: actions/checkout@v4
+      - name: Run Setup SSH Access Ansible Playbook
+        run: ansible-playbook -i localhost, ansible/setup_ssh_access.yml -vv --extra-vars "INSTANCE_SSH_PRIVATE_KEY='${{ secrets.INSTANCE_SSH_PRIVATE_KEY }}'"
+      - name: Run Update Database Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/update_database.yml -vv

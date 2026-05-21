@@ -1,0 +1,38 @@
+plugins: rubocop-rails
+
+AllCops:
+  NewCops: enable
+
+Naming/VariableNumber:
+  EnforcedStyle: snake_case
+
+# Documentation: https://docs.rubocop.org/rubocop/cops_metrics.html
+Metrics/ClassLength:
+  Max: 10000
+
+Metrics/AbcSize:
+  Max: 200
+
+Metrics/MethodLength:
+  Max: 150
+
+Metrics/ModuleLength:
+  Max: 500
+
+Metrics/CyclomaticComplexity:
+  Max: 30
+
+Metrics/PerceivedComplexity:
+  Max: 30
+
+Metrics/BlockLength:
+  Exclude:
+    - 'app/admin/**/*'
+    - 'spec/**/*'
+    - 'config/**/*'
+    - 'dev-bin/**/*'
+    - 'db/**/*'
+    - 'lib/tasks/**/*'
+
+Metrics/ParameterLists:
+  MaxOptionalParameters: 5

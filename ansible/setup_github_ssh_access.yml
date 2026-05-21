@@ -1,0 +1,18 @@
+---
+- name: Setup Github SSH access from hosts
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Add private key
+      ansible.builtin.shell: |
+        echo "${{ SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+    - name: Add public key
+      ansible.builtin.shell: |
+        echo "${{ SSH_PUBLIC_KEY }}" > ~/.ssh/id_rsa.pub
+        chmod 600 ~/.ssh/id_rsa.pub
+    - name: Start ssh-agent and add SSH private key
+      ansible.builtin.shell: |
+        eval $(ssh-agent)
+        ssh-add ~/.ssh/id_rsa

@@ -1,0 +1,9 @@
+---
+- name: Setup ImageMagick
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Install ImageMagick
+      shell:
+        cmd: apt-get install -y imagemagick

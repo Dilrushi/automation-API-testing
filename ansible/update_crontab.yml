@@ -1,0 +1,15 @@
+---
+- name: Update Crontab
+  hosts: all
+  order: sorted
+  serial: 1
+  gather_facts: no
+
+  tasks:
+    - name: Update Crontab
+      shell: |
+        source /etc/profile.d/rvm.sh
+        cd {{ APP_BASE_PATH }}
+        RAILS_ENV=production bundle exec whenever --update-crontab
+      args:
+        executable: /bin/bash

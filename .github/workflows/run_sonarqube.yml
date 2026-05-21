@@ -1,0 +1,28 @@
+name: SonarQube analysis
+
+on:
+  pull_request:
+    branches: [ develop ]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  run-sonarqube:
+    name: SonarQube analysis
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        # Disabling shallow clones is recommended for improving the relevancy of reporting
+        fetch-depth: 0
+
+    - name: SonarQube analysis
+      uses: SonarSource/sonarqube-scan-action@v5.2.0
+      with:
+        args: >
+          -Dsonar.scm.revision=${{ github.event.pull_request.head.sha }}
+      env:
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
