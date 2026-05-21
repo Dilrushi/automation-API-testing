@@ -1,0 +1,13 @@
+---
+- name: Update repository
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Update repository
+      ansible.builtin.git:
+        repo: "{{ GIT_REPO }}"
+        version: "{{ GIT_BRANCH }}"
+        dest: "{{ APP_BASE_PATH }}"
+        accept_hostkey: yes
+        clone: false

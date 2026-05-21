@@ -1,0 +1,120 @@
+# Environment variables applicable to all environments, which can be overridden on group / host level.
+# All default settings go here, either hard-coded or from an environment variable on the Github runner.
+
+# NOTE: Any referenced environment variables should be exposed on workflows that update the environment.
+
+# Repo settings
+GIT_REPO: git@github.com:jam-entertainment/billing-platform.git
+GIT_BRANCH: develop
+PROJECT_DIR: "{{ ansible_config_file | dirname }}"
+
+# CI settings
+APP_MODE: app
+APP_BASE_PATH: "/var/www/app"
+
+# App environment variables
+SECRET_KEY_BASE: "{{ lookup('env', 'SECRET_KEY_BASE') | default('34f78b9bd228cab0e40e7bd001f675328e32afb7d61e5b39483c62f89d3acd77a30a1cec8e3a6d2a22501663ed7cdf705888b73899af74f1939c873cdc2b3b6e') }}"
+RAILS_ENV: production
+RAILS_MIN_THREADS: 5
+RAILS_MAX_THREADS: 5
+WEB_CONCURRENCY: 2
+DB_POOL: 5
+PORT: 3000
+RAILS_LOG_LEVEL: info
+DB_CHECKOUT_TIMEOUT: 60
+
+# Database settings
+DEV_DB_NAME: billing_platform_dev
+DEV_DB_USER: app
+DEV_DB_PASSWORD: Omnibis.123
+DEV_DB_HOST: localhost
+DEV_REPLICA_DB_USER: app
+DEV_REPLICA_DB_PASSWORD: 123
+DEV_REPLICA_DB_HOST: localhost
+
+TEST_DB_NAME: billing_platform_test
+TEST_DB_USER: app
+TEST_DB_PASSWORD: Omnibis.123
+TEST_DB_HOST: localhost
+TEST_REPLICA_DB_USER: jerome
+TEST_REPLICA_DB_PASSWORD: jerome123
+TEST_REPLICA_DB_HOST: localhost
+
+PROD_DB_NAME: billing_platform_prod
+PROD_DB_USER: app
+PROD_DB_PASSWORD: Omnibis.123
+PROD_DB_HOST: localhost
+PROD_REPLICA_DB_USER: app
+PROD_REPLICA_DB_PASSWORD: Omnibis.123
+PROD_REPLICA_DB_HOST: localhost
+
+# App settings
+APP_NAME: Jam Billing Platform
+APP_ENV: api
+APP_URL: http://billing-api.jam.lk
+APP_EMAIL_FROM: app@jam.lk
+APP_EMAIL_ALERTS_TO: alerts@jam.lk
+APP_EMAIL_EXCEPTIONS_TO: exceptions@jam.lk
+APP_PIXEL_SUCCESS_RATE: 50
+APP_FORCE_SSL: "false"
+APP_COUNTRY_CODE: LK
+APP_TIME_ZONE: Sri Jayawardenepura
+APP_DEFAULT_CURRENCY: LKR
+APP_AVAILABLE_LOCALES: en
+APP_DEFAULT_LOCALE: en
+APP_AVAILABLE_NETWORKS: dialog
+APP_AVAILABLE_ENVIRONMENTS: api
+APP_REFERENCE_ENCRYPTION_KEY: T2I4DwJnL78S
+
+# Job processor settings
+DEFAULT_QUEUE_CONCURRENCY: 2
+DEFAULT_QUEUE_DELAY: 30
+REPORT_QUEUE_CONCURRENCY: 3
+REPORT_QUEUE_DELAY: 30
+JOB_QUEUE_CONCURRENCY: 5
+JOB_QUEUE_DELAY: 30
+
+# Email settings
+EMAIL_HOST_URL: localhost
+EMAIL_HOST_PORT: 3000
+EMAIL_SMTP_ADDRESS: email-smtp.ap-south-1.amazonaws.com
+EMAIL_SMTP_PORT: 587
+EMAIL_SMTP_DOMAIN: send.jam.lk
+EMAIL_SMTP_USERNAME: "{{ lookup('env', 'EMAIL_SMTP_USERNAME') | default('test') }}"
+EMAIL_SMTP_PASSWORD: "{{ lookup('env', 'EMAIL_SMTP_PASSWORD') | default('test') }}"
+
+# Mobitel settings
+MOBITEL_CONSENT_GATEWAY_URL: https://services.mobitel.lk/MCCPortal/service/
+MOBITEL_CHARGING_API_URL: https://mcg.mobitel.lk/M_CGW/MCAccMngr?wsdl
+MOBITEL_SMS_API_URL: https://digitalsmsservicesapi.mobitel.lk/DigitalServicesSMSAPI/DigitalServicesSMSWS.wsdl
+MOBITEL_SUBSCRIPTION_LOG_API_URL: https://apphub.mobitel.lk/services/Subscriber?wsdl
+MOBITEL_MSPACE_API_URL: https://api.mspace.lk
+
+# Dialog settings
+DIALOG_TOKEN_API_URL: https://ideabiz.lk/apicall/token
+DIALOG_SUBSCRIPTION_API_URL: https://ideabiz.lk/apicall/subscription/v3
+DIALOG_WEB_WIDGET_SUBSCRIPTION_URL: https://widget.ideabiz.lk/web/reg/initiate
+DIALOG_SUBSCRIPTION_STATUS_API_URL: https://ideabiz.lk/apicall/widget/pin/subscription/v1
+DIALOG_ADMIN_NOTIFY_SOURCE_IP: 202.69.200.34
+DIALOG_PAYMENT_API_URL: https://ideabiz.lk/apicall/payment/v4
+
+# Hutch settings
+HUTCH_API_URL: https://sdp.hutch.lk
+HUTCH_SUBSCRIPTION_URL: http://consent.hutch.lk/register-service
+
+# AWS credentials
+AWS_ACCESS_KEY_ID: "{{ lookup('env', 'AWS_ACCESS_KEY_ID') | default('test') }}"
+AWS_SECRET_ACCESS_KEY: "{{ lookup('env', 'AWS_SECRET_ACCESS_KEY') | default('test') }}"
+AWS_REGION: ap-south-1
+
+# AWS services
+AWS_S3_LOG_BUCKET_NAME: jam-development-logs
+AWS_SQS_QUEUE_PREFIX: jam
+
+# Huawei credentials
+HUAWEI_ACCESS_KEY_ID: "{{ lookup('env', 'HUAWEI_ACCESS_KEY_ID') | default('test') }}"
+HUAWEI_SECRET_ACCESS_KEY: "{{ lookup('env', 'HUAWEI_SECRET_ACCESS_KEY') | default('test') }}"
+
+# Huawei services
+HUAWEI_OBS_ENDPOINT: obs.ap-southeast-3.myhuaweicloud.com
+HUAWEI_OBS_LOG_BUCKET_NAME: jam-billing-platform-api-development-logs

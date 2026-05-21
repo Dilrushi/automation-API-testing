@@ -1,0 +1,30 @@
+---
+- name: Setup Puma
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - block:
+        - name: Copy Puma service
+          ansible.builtin.template:
+            src: "{{ PROJECT_DIR }}/dev-bin/puma/puma.service"
+            dest: /lib/systemd/system/puma.service
+            owner: root
+            group: root
+            mode: "0600"
+        - name: Create sockets directory
+          ansible.builtin.file:
+            path: "{{ APP_BASE_PATH }}/tmp/sockets"
+            state: directory
+            mode: "0755"
+        - name: Create pids directory
+          ansible.builtin.file:
+            path: "{{ APP_BASE_PATH }}/tmp/pids"
+            state: directory
+            mode: "0755"
+        - name: Start service
+          ansible.builtin.service:
+            name: puma.service
+            state: started
+            enabled: true
+      when: APP_MODE == 'app'

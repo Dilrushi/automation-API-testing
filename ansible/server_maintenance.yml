@@ -1,0 +1,15 @@
+---
+- name: Server maintenance
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Updating packages
+      shell:
+        cmd: sudo apt-get update && sudo apt-get upgrade -y
+    - name: Cleaning up packages
+      shell:
+        cmd: sudo apt-get autoremove -y && sudo apt-get autoclean
+    - name: Cleaning up journals
+      shell:
+        cmd: sudo journalctl --vacuum-time=1d

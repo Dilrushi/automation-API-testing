@@ -1,0 +1,15 @@
+name: Update application environment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update-environment:
+    name: Update environment
+    uses: ./.github/workflows/update_environment.yml
+    secrets: inherit
+  restart-services:
+    name: Restart services
+    needs: update-environment
+    uses: ./.github/workflows/restart_services.yml
+    secrets: inherit

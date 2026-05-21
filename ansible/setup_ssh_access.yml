@@ -1,0 +1,23 @@
+---
+- name: Setup SSH access to hosts
+  hosts: localhost # Target the localhost (Ansible control node itself)
+  connection: local # Use local connection to execute tasks on the control node
+  vars:
+    PROJECT_DIR: "{{ ansible_config_file | dirname }}"
+
+  tasks:
+    - name: Add private key
+      ansible.builtin.shell: |
+        mkdir -p ~/.ssh/ && touch ~/.ssh/known_hosts
+        echo "{{ INSTANCE_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+    - name: Make extract-ips.sh executable
+      file:
+        path: "{{ PROJECT_DIR }}/dev-bin/extract-ips.sh"
+        mode: '0755'
+    - name: Add SSH host keys to known_hosts
+      command: "bash -c 'cd {{ PROJECT_DIR }}/dev-bin && ./extract-ips.sh {{ PROJECT_DIR }}/ansible/inventory/hosts.ini'"
+    - name: Start ssh-agent and add SSH private key
+      ansible.builtin.shell: |
+        eval $(ssh-agent)
+        ssh-add ~/.ssh/id_rsa

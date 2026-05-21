@@ -1,0 +1,61 @@
+name: Update repository
+
+on: workflow_call
+
+jobs:
+  update-repository:
+    name: Update repository
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
+      AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+      HUAWEI_ACCESS_KEY_ID: "${{ secrets.HUAWEI_ACCESS_KEY_ID }}"
+      HUAWEI_SECRET_ACCESS_KEY: "${{ secrets.HUAWEI_SECRET_ACCESS_KEY }}"
+      SECRET_KEY_BASE: "${{ secrets.SECRET_KEY_BASE }}"
+      EMAIL_SMTP_USERNAME: "${{ secrets.EMAIL_SMTP_USERNAME }}"
+      EMAIL_SMTP_PASSWORD: "${{ secrets.EMAIL_SMTP_PASSWORD }}"
+
+      # Jam
+      JAM_DB_USER: "${{ secrets.JAM_DB_USER }}"
+      JAM_DB_PASSWORD: "${{ secrets.JAM_DB_PASSWORD }}"
+      JAM_DB_HOST: "${{ secrets.JAM_DB_HOST }}"
+      JAM_DB_REPLICA_HOST: "${{ secrets.JAM_DB_REPLICA_HOST }}"
+
+      # Jam - Aggregator
+      JAM_AG_DB_USER: "${{ secrets.JAM_AG_DB_USER }}"
+      JAM_AG_DB_PASSWORD: "${{ secrets.JAM_AG_DB_PASSWORD }}"
+      JAM_AG_DB_HOST: "${{ secrets.JAM_AG_DB_HOST }}"
+      JAM_AG_DB_REPLICA_HOST: "${{ secrets.JAM_AG_DB_REPLICA_HOST }}"
+
+      # Troika
+      TROIKA_DB_USER: "${{ secrets.TROIKA_DB_USER }}"
+      TROIKA_DB_PASSWORD: "${{ secrets.TROIKA_DB_PASSWORD }}"
+      TROIKA_DB_HOST: "${{ secrets.TROIKA_DB_HOST }}"
+
+      # Citron
+      CITRON_DB_USER: "${{ secrets.CITRON_DB_USER }}"
+      CITRON_DB_PASSWORD: "${{ secrets.CITRON_DB_PASSWORD }}"
+      CITRON_DB_HOST: "${{ secrets.CITRON_DB_HOST }}"
+
+      # Punch
+      PUNCH_DB_USER: "${{ secrets.PUNCH_DB_USER }}"
+      PUNCH_DB_PASSWORD: "${{ secrets.PUNCH_DB_PASSWORD }}"
+      PUNCH_DB_HOST: "${{ secrets.PUNCH_DB_HOST }}"
+      PUNCH_DB_REPLICA_HOST: "${{ secrets.PUNCH_DB_REPLICA_HOST }}"
+
+      # Told
+      TOLD_DB_USER: "${{ secrets.TOLD_DB_USER }}"
+      TOLD_DB_PASSWORD: "${{ secrets.TOLD_DB_PASSWORD }}"
+      TOLD_DB_HOST: "${{ secrets.TOLD_DB_HOST }}"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository to runner
+        uses: actions/checkout@v4
+      - name: Run Setup SSH Access Ansible Playbook
+        run: ansible-playbook -i localhost, ansible/setup_ssh_access.yml -vv --extra-vars "INSTANCE_SSH_PRIVATE_KEY='${{ secrets.INSTANCE_SSH_PRIVATE_KEY }}'"
+      - name: Run Update Repository Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/update_repository.yml -vv
+      - name: Run Update Environment Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/update_environment.yml -vv

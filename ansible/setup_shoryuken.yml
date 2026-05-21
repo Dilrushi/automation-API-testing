@@ -1,0 +1,18 @@
+---
+- name: Setup Shoryuken
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Copy Shoryuken service
+      ansible.builtin.template:
+        src: "{{ PROJECT_DIR }}/dev-bin/shoryuken/shoryuken.service"
+        dest: /lib/systemd/system/shoryuken.service
+        owner: root
+        group: root
+        mode: "0600"
+    - name: Start service
+      ansible.builtin.service:
+        name: shoryuken.service
+        state: started
+        enabled: true

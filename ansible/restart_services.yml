@@ -1,0 +1,27 @@
+---
+- name: Restart services
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Restart common services
+      block:
+        - name: Restart Shoryuken service
+          ansible.builtin.service:
+            name: shoryuken.service
+            state: restarted
+        - name: Restart Sidekiq service
+          ansible.builtin.service:
+            name: sidekiq.service
+            state: restarted    
+    - name: Restart app server services
+      block:
+        - name: Restart Puma service
+          ansible.builtin.service:
+            name: puma.service
+            state: restarted
+        - name: Restart Nginx service
+          ansible.builtin.service:
+            name: nginx.service
+            state: restarted
+      when: APP_MODE == 'app'

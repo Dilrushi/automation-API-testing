@@ -1,0 +1,15 @@
+---
+- name: Update database
+  hosts: all
+  order: sorted
+  serial: 1
+  gather_facts: no
+
+  tasks:
+    - name: Run database migrations
+      shell: |
+        source /etc/profile.d/rvm.sh
+        cd {{ APP_BASE_PATH }}
+        RAILS_ENV=production bundle exec rake db:migrate
+      args:
+        executable: /bin/bash

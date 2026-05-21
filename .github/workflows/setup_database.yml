@@ -1,0 +1,20 @@
+name: Setup database
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  setup-database:
+    name: Setup database
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository to runner
+        uses: actions/checkout@v4
+      - name: Run Setup SSH Access Ansible Playbook
+        run: ansible-playbook -i localhost, ansible/setup_ssh_access.yml -vv --extra-vars "INSTANCE_SSH_PRIVATE_KEY='${{ secrets.INSTANCE_SSH_PRIVATE_KEY }}'"
+      - name: Run Setup Database Ansible Playbook
+        run: ansible-playbook -i ansible/inventory/hosts.ini ansible/setup_database.yml -vv

@@ -1,0 +1,106 @@
+name: Run RSpec tests
+
+on:
+  pull_request:
+    branches: [ develop ]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run-rspec:
+    name: Run Rspec tests
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        # Needed because the postgres container does not provide a healthcheck
+        # tmpfs makes DB faster by using RAM
+        options: >-
+          --mount type=tmpfs,destination=/var/lib/postgresql/data
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      RAILS_ENV: test
+      DB_POOL: 5
+      DEV_DB_NAME: billing_platform_dev
+      DEV_DB_USER: postgres
+      DEV_DB_PASSWORD: postgres
+      DEV_DB_HOST: localhost
+      DEV_REPLICA_DB_USER: postgres
+      DEV_REPLICA_DB_PASSWORD: postgres
+      DEV_REPLICA_DB_HOST: localhost
+      TEST_DB_NAME: billing_platform_test
+      TEST_DB_USER: postgres
+      TEST_DB_PASSWORD: postgres
+      TEST_DB_HOST: localhost
+      TEST_REPLICA_DB_USER: postgres
+      TEST_REPLICA_DB_PASSWORD: postgres
+      TEST_REPLICA_DB_HOST: localhost
+      PROD_DB_NAME: billing_platform_prod
+      PROD_DB_USER: postgres
+      PROD_DB_PASSWORD: postgres
+      PROD_DB_HOST: localhost
+      PROD_REPLICA_DB_USER: postgres
+      PROD_REPLICA_DB_PASSWORD: postgres
+      PROD_REPLICA_DB_HOST: localhost
+      APP_NAME: Billing Platform
+      APP_ENV: api
+      APP_URL: http://localhost:3000
+      APP_EMAIL_FROM: api@jam.lk
+      APP_EMAIL_ALERTS_TO: alerts@jam.lk
+      APP_EMAIL_EXCEPTIONS_TO: exceptions@jam.lk
+      APP_PIXEL_SUCCESS_RATE: 50
+      APP_FORCE_SSL: false
+      APP_COUNTRY_CODE: LK
+      APP_TIME_ZONE: Sri Jayawardenepura
+      APP_DEFAULT_CURRENCY: LKR
+      APP_AVAILABLE_NETWORKS: dialog mobitel hutch
+      APP_AVAILABLE_ENVIRONMENTS: api
+      APP_REFERENCE_ENCRYPTION_KEY: qiojihu1aa
+      AWS_SQS_QUEUE_PREFIX: jam
+      DIALOG_ADMIN_NOTIFY_SOURCE_IP: 192.168.100.1
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # Disabling shallow clones is recommended for improving the relevancy of reporting
+          fetch-depth: 0
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.2.2
+          bundler-cache: true
+
+      - name: Install dependencies
+        run: |
+          bundle check || bundle install
+
+      - name: Set up database
+        run: |
+          bin/rails db:setup
+
+      - name: Run RSpec with SimpleCov
+        run: |
+          bundle exec rspec
+
+      - name: Simplecov report
+        uses: aki77/simplecov-report-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          failedThreshold: 40

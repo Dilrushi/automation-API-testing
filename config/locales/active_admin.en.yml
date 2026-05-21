@@ -1,0 +1,59 @@
+en:
+  active_admin:
+    customer_history: Customer History
+    logs: Logs
+    view_in_new_window: View in new window
+    file: File
+    last_modified: Last modified
+    size: Size
+    no_logs_found: No logs found
+    incorrect_parameters: Incorrect parameters provided 
+    log_file_not_found: Log file not found
+    view_landing_page: View Landing Page
+    check_balance: Check Balance
+    admin_dashboard: Admin Dashboard
+    customer_dashboard: Customer Dashboard
+    network_dashboard: "%{network} Dashboard"
+    member_dashboard: Member Dashboard
+    dashboard: Dashboard
+    admin_summary: Admin Summary
+    customer_summary: Customer Summary
+    network_summary: "%{network} Summary"
+    summary: Summary
+    app_summary: "%{app} - %{network} Summary"
+    all_ad_networks_report: All Ad Networks Report
+    subscription_report: Subscription Report
+    charging_report: Charging Report
+    activation_report: Activation Report
+    pixels_sent_report: Pixels Sent Report
+    app_charging_report_title: "Charging Report for %{app} - %{network}"
+    app_charging_totals_report_title: "Charging Totals for %{app} - %{network}"
+    app_charging_counts_report_title: "Charging Counts for %{app} - %{network}"
+    active_base_report: Active Base Report
+    ad_network_report: "%{ad_network} Report"
+    app_ad_network_active_base_report_title: "Active Base Report for %{app} - %{network}"
+    app_ad_network_revenue_generating_base_report_title: "Revenue Generating Base Report for %{app} - %{network}"
+    submit: Submit
+    submitting: Submitting...
+    last_month: Last Month
+    this_month: This Month
+    last_week: Last Week
+    this_week: This Week
+    yesterday: Yesterday
+    today: Today
+    select_date_range: Select date range
+    download: Download
+    ad_network_report_title: "%{ad_network} Report for %{app} - %{network}"
+    all_ad_networks_report_title: "All Ad Networks Report for %{app} - %{network}"
+    subscription_report_title: "Subscription Report for %{app} - %{network}"
+    activation_report_title: "Activation Report for %{app} - %{network}"
+    pixels_sent_report_title: "Pixels Sent Report for %{app} - %{network}"
+    total_charges: Total charges
+    activation_summary_report_title: Activation Summary Report
+    pixels_sent_summary_report_title: Pixels Sent Summary Report
+    subscription_summary_report_title: Subscription Summary Report
+    last_sent_pixel: Last sent pixel
+    payload: Payload
+    todays_total_hits: "Today's total hits"
+    todays_activations: "Today's activations"
+    todays_pixels_sent: "Today's pixels sent"

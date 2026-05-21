@@ -1,0 +1,15 @@
+---
+- name: Run task
+  hosts: app
+  order: sorted
+  gather_facts: no
+
+  tasks:
+    - name: Run a task
+      shell: |
+        source /etc/profile.d/rvm.sh  
+        cd {{ APP_BASE_PATH }}
+        RAILS_ENV=production bundle exec rake db:delete_ad_network_test_mode_settings
+        RAILS_ENV=production bundle exec rake db:enable_flipper_network_request_features
+      args:
+        executable: /bin/bash
